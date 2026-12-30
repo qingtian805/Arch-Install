@@ -36,23 +36,27 @@ graphic_nvidia() {
     echo "Nvidia graphic driver selection"
     echo ""
     echo "Available options:"
-    echo "default:  Nvidia graphic driver(open source) for OpenGL and Vulkan"
+    echo "default:  Nvidia graphic driver(open source) for OpenGL, Vulkan"
     echo "          Supports Turing(16xx,20xx) and newer"
     echo "dkms:     Install Nvidia graphic driver with DKMS"
-    echo "nouveau:  nouveau driver with OpenGL and Vulkan"
+    echo "libva:    NVDEC (Nvidia graphic driver) adapter for VA-API"
+    echo "nouveau:  nouveau driver with OpenGL, Vulkan and VA-API"
     echo "DDX:      nouveau driver with DDX driver(NOT recommended)"
     echo ""
     echo "Leave empty for default choice"
-    echo "If you are using graphic card before 16xx, you need to install nouveau driver first"
-    echo "and install card specific driver from AUR manually after installation"
+    echo "If you are using graphic card before 16xx, you need to install nouveau driver first,"
+    echo "then install card specific driver from AUR manually after installation"
     echo ""
 
-    selection=$(input "Nvidia graphic driver selection [dkms/nouveau/DDX]:")
+    selection=$(input "Nvidia graphic driver selection [dkms/libva/nouveau/DDX]:")
 
     drivers="nvidia-open"
 
     if [[ "$selection" =~ "dkms" ]]; then
         drivers=$(echo "$drivers"| sed "s/nvidia-open/nvidia-open-dkms/")
+    fi
+    if [[ "$selection" =~ "libva" ]]; then
+        drivers+=" libva-nvidia-dirver"
     fi
     if [[ "$selection" =~ "nouveau" ]]; then
         drivers="mesa vulkan-nouveau"
