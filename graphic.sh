@@ -11,10 +11,11 @@ graphic_intel() {
     echo "DDX:     Intel graphic driver with DDX driver(Not recommended)"
     echo "libva:   Intel VA-API with libva(gen8 and older)"
     echo ""
+    echo "Leave empty for default choice"
     echo "You can select multiple options by separating them with space(eg. amber DDX)"
     echo ""
 
-    selection=$(input "Your selection [amber/DDX]:")
+    selection=$(input "Your selection [amber/DDX/libva]:")
 
     drivers="mesa vulkan-intel intel-media-driver"
 
@@ -41,6 +42,7 @@ graphic_nvidia() {
     echo "nouveau:  nouveau driver with OpenGL and Vulkan"
     echo "DDX:      nouveau driver with DDX driver(NOT recommended)"
     echo ""
+    echo "Leave empty for default choice"
     echo "If you are using graphic card before 16xx, you need to install nouveau driver first"
     echo "and install card specific driver from AUR manually after installation"
     echo ""
@@ -69,6 +71,7 @@ graphic_AMD() {
     echo "default: AMD graphic driver for OpenGL, VA-API and Vulkan"
     echo "DDX:     AMD graphic driver with DDX driver"
     echo ""
+    echo "Leave empty for default choice"
 
     selection=$(input "Your selection [DDX]:")
 
@@ -89,6 +92,7 @@ graphic_ATI() {
     echo "amber:   ATI graphic driver with amber(R200 and prior)"
     echo "DDX:     ATI graphic driver with DDX driver(not recommended)"
     echo ""
+    echo "Leave empty for default choice"
     echo "You can select multiple options by separating them with space(eg. amber DDX)"
     echo ""
 
