@@ -36,7 +36,7 @@ graphic_nvidia() {
     echo "Nvidia graphic driver selection"
     echo ""
     echo "Available options:"
-    echo "default:  Nvidia graphic driver(open source) for OpenGL, Vulkan"
+    echo "default:  Nvidia graphic driver(open source) for OpenGL and Vulkan"
     echo "          Supports Turing(16xx,20xx) and newer"
     echo "dkms:     Install Nvidia graphic driver with DKMS"
     echo "libva:    NVDEC (Nvidia graphic driver) adapter for VA-API"
@@ -50,7 +50,7 @@ graphic_nvidia() {
 
     selection=$(input "Nvidia graphic driver selection [dkms/libva/nouveau/DDX]:")
 
-    drivers="nvidia-open"
+    drivers="nvidia-open nvidia-utils"
 
     if [[ "$selection" =~ "dkms" ]]; then
         drivers=$(echo "$drivers"| sed "s/nvidia-open/nvidia-open-dkms/")
